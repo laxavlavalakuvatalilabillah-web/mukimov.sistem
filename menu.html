@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIK02⁰⁴ - Меню</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="menu-container">
+        <header class="menu-header">
+            <div class="container">
+                <h1>CLIK02⁰⁴</h1>
+                <p class="menu-subtitle">Игровое меню</p>
+            </div>
+        </header>
+
+        <main class="menu-main">
+            <div class="container">
+                <div class="menu-grid">
+                    <a href="index.html" class="menu-card" data-page="index">
+                        <div class="menu-card-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Главная</h3>
+                        <p>Основная игровая площадка</p>
+                    </a>
+
+                    <a href="shop.html" class="menu-card" data-page="shop">
+                        <div class="menu-card-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>Магазин</h3>
+                        <p>Покупка улучшений и предметов</p>
+                    </a>
+
+                    <a href="season.html" class="menu-card" data-page="season">
+                        <div class="menu-card-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Сезон</h3>
+                        <p>Сезонные задания и награды</p>
+                    </a>
+
+                    <a href="inventory.html" class="menu-card" data-page="inventory">
+                        <div class="menu-card-icon">
+                            <i class="fas fa-backpack"></i>
+                        </div>
+                        <h3>Инвентарь</h3>
+                        <p>Ваши предметы и достижения</p>
+                    </a>
+
+                    <a href="about.html" class="menu-card" data-page="about">
+                        <div class="menu-card-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <h3>О программе</h3>
+                        <p>Информация о разработчике</p>
+                    </a>
+
+                    <div class="menu-card menu-card-settings" onclick="openSettings()">
+                        <div class="menu-card-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h3>Настройки</h3>
+                        <p>Настройки игры и звука</p>
+                    </div>
+                </div>
+
+                <div class="menu-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Баланс</span>
+                        <span class="stat-value" id="menu-balance">0 €</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Уровень</span>
+                        <span class="stat-value" id="menu-level">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Время игры</span>
+                        <span class="stat-value" id="menu-time">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="menu-footer">
+            <div class="container">
+                <p>CLIK02⁰⁴ © 2024. Все права защищены.</p>
+                <p class="version-info">Версия 1.54.1</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальное окно настроек -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeSettings()">&times;</span>
+            <h2>Настройки</h2>
+            
+            <div class="settings-group">
+                <h3>Звук</h3>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="sound-enabled" checked>
+                        Включить звук
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>Громкость</label>
+                    <input type="range" id="volume" min="0" max="100" value="80">
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3>Графика</h3>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="particles-enabled" checked>
+                        Показывать частицы
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="animations-enabled" checked>
+                        Включить анимации
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3>Игра</h3>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="notifications-enabled" checked>
+                        Уведомления
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <button class="btn-danger" onclick="resetGame()">
+                        <i class="fas fa-trash"></i>
+                        Сбросить прогресс
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button class="btn-primary" onclick="saveSettings()">Сохранить</button>
+                <button class="btn-secondary" onclick="closeSettings()">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="menu.js"></script>
+    <script>
+        // Инициализация меню
+        document.addEventListener('DOMContentLoaded', function() {
+            initMenuPage();
+        });
+    </script>
+</body>
+</html>

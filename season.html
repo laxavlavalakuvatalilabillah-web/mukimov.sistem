@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIK02⁰⁴ - Сезон 1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="season.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="inventar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CLIK02⁰⁴</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="shop.html">Магазин</a></li>
+                    <li><a href="season.html" class="active">Сезон</a></li>
+                    <li><a href="inventory.html">Инвентарь</a></li>
+                    <li><a href="about.html">О программе</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="season-header">
+            <div class="container">
+                <div class="season-info">
+                    <h2>Сезон 1: "Начало пути"</h2>
+                    <div class="season-timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="season-timer">Осталось: 28 дней 12:34:21</span>
+                    </div>
+                </div>
+                
+                <div class="player-progress">
+                    <div class="level-display">
+                        <span class="current-level" id="current-level">1</span>
+                        <span class="level-label">Уровень</span>
+                    </div>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-info">
+                            <span id="current-xp">0</span>
+                            <span id="next-level-xp">/ 100 XP</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="rewards-info">
+                        <i class="fas fa-gift"></i>
+                        <span id="next-reward">Следующая награда: 5€</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="daily-challenges">
+            <div class="container">
+                <h3>Ежедневные задания</h3>
+                <p class="section-subtitle">Выполняйте задания каждый день для получения опыта и наград</p>
+                
+                <div class="challenges-grid" id="daily-challenges">
+                    <!-- Задания будут добавляться через JavaScript -->
+                </div>
+                
+                <div class="daily-reset">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>Задания обновляются через: <span id="daily-reset-timer">23:12:34</span></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="season-rewards">
+            <div class="container">
+                <h3>Награды сезона</h3>
+                <p class="section-subtitle">Получайте награды за каждый достигнутый уровень</p>
+                
+                <div class="rewards-track" id="rewards-track">
+                    <!-- Награды будут добавляться через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section class="season-stats">
+            <div class="container">
+                <h3>Статистика сезона</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="completed-challenges">0</span>
+                            <span class="stat-label">Выполнено заданий</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="total-rewards">0€</span>
+                            <span class="stat-label">Всего получено наград</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="current-streak">0</span>
+                            <span class="stat-label">Текущая серия дней</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="days-participated">0</span>
+                            <span class="stat-label">Дней участия</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>CLIK02⁰⁴ © 2024. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для наград -->
+    <div class="modal" id="reward-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="reward-animation">
+                <i class="fas fa-gift"></i>
+            </div>
+            <h3>Поздравляем!</h3>
+            <p>Вы получили награду:</p>
+            <div class="reward-details" id="reward-details"></div>
+            <button class="claim-btn" id="claim-reward">Забрать награду</button>
+        </div>
+    </div>
+
+        <script type="module" src="inventar.js"></script>
+    <script src="main.js"></script>
+    <script src="season.js"></script>
+    <script src="menu.js"></script>
+    <script src="about.js"></script>
+    <script src="shop.js"></script>
+    <script>
+    // Инициализация мобильного меню
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof mobileMenu !== 'undefined') {
+            mobileMenu.create();
+        }
+    });
+</script>
+</body>
+</html>
+ 

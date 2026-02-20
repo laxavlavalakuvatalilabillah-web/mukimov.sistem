@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIK02⁰⁴ - Магазин</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="season.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="inventar.css">    
+</head>
+<body>
+    <!-- Кнопка меню для мобильных устройств -->
+<div class="menu-toggle">
+    <a href="menu.html" class="menu-btn">
+        <i class="fas fa-bars"></i>
+    </a>
+</div>
+    <header>
+        <div class="container">
+            <h1>CLIK02⁰⁴</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="shop.html" class="active">Магазин</a></li>
+                    <li><a href="season.html">Сезон</a></li>
+                    <li><a href="inventory.html">Инвентарь</a></li>
+                    <li><a href="about.html">О программе</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="shop-header">
+            <div class="container">
+                <div class="shop-balance">
+                    <h2>Ваш баланс: <span id="shop-score">0 €</span></h2>
+                    <p>Доступно для покупок: <span id="available-score">0 €</span></p>
+                </div>
+                
+                <div class="shop-categories">
+                    <button class="category-btn active" data-category="all">Все товары</button>
+                    <button class="category-btn" data-category="click">Улучшения клика</button>
+                    <button class="category-btn" data-category="auto">Автоматические</button>
+                    <button class="category-btn" data-category="boost">Бустеры</button>
+                    <button class="category-btn" data-category="special">Особые</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="shop-items">
+            <div class="container">
+                <div class="items-grid" id="shop-items-container">
+                    <!-- Товары будут добавляться через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section class="inventory-preview">
+            <div class="container">
+                <h2>Ваши покупки</h2>
+                <div class="inventory-grid" id="inventory-preview">
+                    <!-- Купленные предметы будут отображаться здесь -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>CLIK02⁰⁴ © 2024. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="inventar.js"></script>
+    <script src="main.js"></script>
+    <script src="season.js"></script>
+    <script src="menu.js"></script>
+    <script src="about.js"></script>
+    <script src="shop.js"></script>
+    <script>
+    // Инициализация мобильного меню
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof mobileMenu !== 'undefined') {
+            mobileMenu.create();
+        }
+    });
+    </script>   
+</body>
+</html>

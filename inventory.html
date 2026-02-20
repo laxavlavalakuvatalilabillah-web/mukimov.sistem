@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIK02⁰⁴ - Инвентарь</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="inventar.css">
+    <link rel="stylesheet" href
+        ="season.css">
+    <link rel="stylesheet" href
+        ="shop.css">
+    <link rel="stylesheet" href
+        ="menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CLIK02⁰⁴</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="shop.html">Магазин</a></li>
+                    <li><a href="season.html">Сезон</a></li>
+                    <li><a href="inventory.html" class="active">Инвентарь</a></li>
+                    <li><a href="about.html">О программе</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="inventory-header">
+            <div class="container">
+                <h2 class="section-title">Мой инвентарь</h2>
+                
+                <div class="stats-overview">
+                    <div class="stat-card-large">
+                        <div class="stat-icon-large">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="stat-value-large" id="total-earned">0 €</div>
+                        <div class="stat-label-large">Всего заработано</div>
+                    </div>
+                    
+                    <div class="stat-card-large">
+                        <div class="stat-icon-large">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-value-large" id="total-items">0</div>
+                        <div class="stat-label-large">Предметов куплено</div>
+                    </div>
+                    
+                    <div class="stat-card-large">
+                        <div class="stat-icon-large">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-value-large" id="total-level">1</div>
+                        <div class="stat-label-large">Общий уровень</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="inventory-section">
+            <div class="container">
+                <h3 class="section-title">Мои предметы</h3>
+                
+                <div class="items-grid" id="inventory-items">
+                    <!-- Предметы будут добавляться через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section class="achievements-section">
+            <div class="container">
+                <h3 class="section-title">Достижения</h3>
+                
+                <div class="achievements-grid" id="achievements-list">
+                    <!-- Достижения будут добавляться через JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>CLIK02⁰⁴ © 2024. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="inventar.js"></script>
+    <script src="main.js"></script>
+    <script src="season.js"></script>
+    <script src="menu.js"></script>
+    <script src="about.js"></script>
+    <script src="shop.js"></script>
+    <script>
+    // Инициализация мобильного меню
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof mobileMenu !== 'undefined') {
+            mobileMenu.create();
+        }
+    });
+    </script>
+</body>
+</html>

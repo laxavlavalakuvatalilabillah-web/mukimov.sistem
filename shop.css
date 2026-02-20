@@ -1,0 +1,450 @@
+/* Оптимизированные стили для магазина */
+.shop-header {
+    background: linear-gradient(135deg, 
+        rgba(255, 107, 107, 0.15) 0%, 
+        rgba(255, 168, 107, 0.15) 50%,
+        rgba(78, 205, 196, 0.15) 100%);
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.shop-balance {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.shop-balance h2 {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: #ffa86b;
+    margin-bottom: 15px;
+}
+
+.shop-balance p {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+.coin-animation {
+    display: inline-block;
+}
+
+/* Категории */
+.shop-categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.category-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 107, 107, 0.4);
+    color: #ddd;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.category-btn:hover {
+    background: rgba(255, 107, 107, 0.25);
+    transform: translateY(-2px);
+}
+
+.category-btn.active {
+    background: linear-gradient(45deg, #ff6b6b, #ffa86b);
+    color: white;
+    border-color: transparent;
+}
+
+/* Сетка товаров */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 40px 0;
+}
+
+.shop-item {
+    background: linear-gradient(145deg, 
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(255, 255, 255, 0.03) 100%);
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+}
+
+.shop-item:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(145deg, 
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.06) 100%);
+}
+
+.shop-item-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.item-icon {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(45deg, #4ecdc4, #00b4db);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.6rem;
+}
+
+.item-title {
+    font-size: 1.3rem;
+    color: #ffa86b;
+    margin: 0;
+}
+
+.item-description {
+    color: #ccc;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.item-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #4ecdc4;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+.item-price {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ff6b6b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.buy-btn {
+    width: 100%;
+    background: linear-gradient(45deg, #4ecdc4, #00b4db);
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.buy-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.buy-btn:disabled {
+    background: linear-gradient(45deg, #555, #777);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.buy-btn.owned {
+    background: linear-gradient(45deg, #00b894, #00cec9);
+}
+
+.item-level {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(45deg, #ff6b6b, #ffa86b);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* Предпросмотр инвентаря */
+.inventory-preview {
+    background: linear-gradient(135deg, 
+        rgba(0, 0, 0, 0.1) 0%,
+        rgba(26, 26, 46, 0.1) 100%);
+    padding: 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.inventory-preview h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #ffa86b;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.inventory-item {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.inventory-item:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.inventory-item-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(45deg, #00b894, #00cec9);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 1.3rem;
+}
+
+.inventory-item-title {
+    font-size: 1.1rem;
+    color: #ffa86b;
+    margin-bottom: 6px;
+}
+
+.inventory-item-level {
+    color: #4ecdc4;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.inventory-item-effect {
+    color: #00b894;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 5px;
+}
+
+.no-items {
+    text-align: center;
+    color: #888;
+    font-size: 1.1rem;
+    grid-column: 1 / -1;
+    padding: 30px;
+}
+
+/* Анимация покупки */
+.purchase-animation {
+    animation: purchaseSuccess 0.6s ease;
+}
+
+@keyframes purchaseSuccess {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Плавное появление элементов */
+.shop-item {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Задержка для анимации появления */
+.shop-item:nth-child(1) { animation-delay: 0.1s; }
+.shop-item:nth-child(2) { animation-delay: 0.2s; }
+.shop-item:nth-child(3) { animation-delay: 0.3s; }
+.shop-item:nth-child(4) { animation-delay: 0.4s; }
+.shop-item:nth-child(5) { animation-delay: 0.5s; }
+.shop-item:nth-child(6) { animation-delay: 0.6s; }
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .shop-categories {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .category-btn {
+        width: 220px;
+        text-align: center;
+    }
+    
+    .items-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 30px 0;
+    }
+    
+    .shop-item {
+        padding: 18px;
+    }
+    
+    .inventory-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .shop-header {
+        padding: 30px 0;
+    }
+    
+    .item-stats {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .shop-item {
+        padding: 15px;
+    }
+    
+    .item-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.4rem;
+    }
+    
+    .item-title {
+        font-size: 1.2rem;
+    }
+    
+    .price {
+        font-size: 1.3rem;
+    }
+    
+    .inventory-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Улучшенная доступность */
+.category-btn:focus-visible,
+.buy-btn:focus-visible {
+    outline: 2px solid #4ecdc4;
+    outline-offset: 2px;
+}
+
+/* Оптимизация анимаций */
+@media (prefers-reduced-motion: reduce) {
+    .shop-item,
+    .category-btn,
+    .buy-btn,
+    .inventory-item {
+        animation: none !important;
+        transition: none;
+    }
+    
+    .shop-item {
+        opacity: 1;
+        transform: none;
+    }
+    
+    .category-btn:hover,
+    .buy-btn:hover,
+    .inventory-item:hover {
+        transform: none;
+    }
+    
+    .purchase-animation {
+        animation: none;
+    }
+}
+
+/* Исправление для iOS */
+@supports (-webkit-touch-callout: none) {
+    .shop-item {
+        transform: none;
+    }
+    
+    .shop-item:hover {
+        transform: none;
+    }
+}
+
+/* Поддержка старых браузеров */
+@supports not (display: grid) {
+    .items-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .shop-item {
+        width: 300px;
+        margin: 15px;
+    }
+    
+    .inventory-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .inventory-item {
+        width: 200px;
+        margin: 10px;
+    }
+}

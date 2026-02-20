@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О программе - CLIK02⁰⁴</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="season.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="inventar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Анимированные частицы фона -->
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">CLIK02⁰⁴</div>
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> На главную
+            </a>
+        </header>
+        
+        <section class="hero">
+            <h1>О программе</h1>
+            <p>CLIK02⁰⁴ — это инновационное приложение для повышения продуктивности, сочетающее в себе современный дизайн и мощный функционал для достижения ваших целей.</p>
+            <div class="version-badge">Версия 1.54.1</div>
+        </section>
+        
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Мгновенные результаты</h3>
+                <p>Быстрая обработка данных и моментальный отклик на действия пользователя обеспечивают комфортную работу.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>Безопасность данных</h3>
+                <p>Все ваши данные надежно защищены с использованием современных алгоритмов шифрования.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3>Регулярные обновления</h3>
+                <p>Мы постоянно улучшаем наше приложение, добавляя новые функции и оптимизируя существующие.</p>
+            </div>
+        </section>
+        
+        <section class="developer-section">
+            <div class="developer-card">
+                <div class="developer-avatar">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h2>MUKIMOV</h2>
+                <p>Разработчик и создатель CLIK02⁰⁴</p>
+                <p>Опытный специалист в области веб-разработки и создания пользовательских интерфейсов.</p>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>CLIK02⁰⁴ © 2024. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script type="module" src="inventar.js"></script>
+    <script src="main.js"></script>
+    <script src="season.js"></script>
+    <script src="menu.js"></script>
+    <script src="about.js"></script>
+    <script src="shop.js"></script>
+    <script>
+    // Инициализация мобильного меню
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof mobileMenu !== 'undefined') {
+            mobileMenu.create();
+        }
+    });
+</script>
+</body>
+</html>
